@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00308f"/>
+      <stop offset="1" stop-color="#001a57"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="104" fill="url(#bg)"/>
+  <!-- CB "T" marker, as taped on cargo per DTR Part III App. P -->
+  <rect x="104" y="128" width="304" height="76" rx="8" fill="#dfe6f0"/>
+  <rect x="210" y="196" width="92" height="196" rx="8" fill="#dfe6f0"/>
+  <text x="256" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="50" fill="#001a57">LBS</text>
+  <text x="256" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="60" fill="#001a57">C</text>
+  <text x="256" y="336" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="60" fill="#001a57">B</text>
+  <!-- fulcrum -->
+  <path d="M256 404 L222 446 H290 Z" fill="#9db4d8"/>
+</svg>

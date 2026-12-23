@@ -1,0 +1,52 @@
+:root {
+  /* US Air Force palette: ultramarine blue, steel blue, silver */
+  --af-blue: #00308f;
+  --af-blue-deep: #001a57;
+  --af-steel: #9db4d8; /* muted steel blue accent */
+  --af-silver: #a7b1c2;
+
+  --bg: #eef1f6;
+  --panel: #ffffff;
+  --ink: #0d1b33;
+  --muted: #55617a;
+  --line: #d3d9e4;
+  --accent: var(--af-blue);
+  --accent-ink: #ffffff;
+  --highlight: var(--af-blue);
+  --axle-sel: #ffc72c; /* selected axle ring (Air Force yellow-orange) */
+  --axle-sel-line: #d99a00; /* selected axle D line/text: deeper amber that reads on white */
+  --cb: #c8102e;
+  --tape: #efe4c2;
+  --error: #b00020;
+  --warn-bg: #fff4d6;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #06122a;
+    --panel: #0c1d3d;
+    --ink: #e8eef8;
+    --muted: #9aa8c2;
+    --line: #1f3560;
+    --accent: var(--af-steel);
+    --accent-ink: #001a57;
+    --highlight: var(--af-steel);
+    --axle-sel-line: #ffc72c;
+    --cb: #ff6b6b;
+    --tape: #d9cc9e;
+    --error: #ff8a8a;
+    --warn-bg: #3a3218;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+
+input, select, button { font: inherit; }
