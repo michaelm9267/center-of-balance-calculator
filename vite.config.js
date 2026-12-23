@@ -26,7 +26,10 @@ const cspMeta = {
 }
 
 // https://vite.dev/config/
+// BASE_PATH: the folder the site is served from. "/" locally and on Netlify;
+// "/center-of-balance-calculator/" on GitHub Pages (set by .github/workflows/deploy.yml).
 export default defineConfig({
+  base: process.env.BASE_PATH || '/',
   plugins: [react(), cspMeta],
   build: { assetsInlineLimit: 0 }, // keep assets as files, so the strict CSP never needs inline data
 })

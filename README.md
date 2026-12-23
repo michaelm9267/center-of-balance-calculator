@@ -1,6 +1,6 @@
 # Center of Balance Calculator
 
-### ▶ Open the app: **[LINK COMING SOON: add the hosted URL here](#)**
+### ▶ Open the app: **[michaelm9267.github.io/center-of-balance-calculator](https://michaelm9267.github.io/center-of-balance-calculator/)**
 
 Works on phones, tablets and computers. Install it to your home screen and it also works **offline**.
 
@@ -252,7 +252,7 @@ layouts in portrait and landscape, and installing.
   is sent anywhere or saved.
 - **Strict Content Security Policy:** the app may only load its own files, so even injected text could not run code or
   send data.
-- **Security headers** (on Netlify) block other sites from embedding the app, and switch off camera, microphone and
+- **Security headers** (when hosted on Netlify) block other sites from embedding the app, and switch off camera, microphone and
   location access.
 - **Offline cache safety:** only a genuine copy of the app is stored for offline use, never an error or Wi-Fi login page.
 - Dependencies are checked with `npm audit` (0 known vulnerabilities at the time of writing).
@@ -277,15 +277,31 @@ npm run preview    # serve the production build locally
 To test on a phone on the same Wi-Fi: `npx vite --host`, then open the "Network" address it prints. Stop it when you're
 done, because anyone on that network can reach it.
 
-### Deploy
+### Deploy (GitHub Pages)
 
-The app is a static site: deploy the `dist/` folder to any static host (Netlify, GitHub Pages, Cloudflare Pages…).
+The live site deploys **automatically on every push to `main`**, via
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
 
-- **Netlify:** build command `npm run build`, publish directory `dist`. `public/_headers` adds the security headers
-  automatically.
-- **GitHub Pages:** works, but ignores `_headers`. The Content Security Policy is still built into the page itself.
+1. Installs dependencies and runs **`npm test`**. If the CB math tests fail, nothing is published.
+2. Builds with `BASE_PATH=/center-of-balance-calculator/`, because GitHub Pages serves the site from that sub-folder.
+3. Publishes `dist/` to GitHub Pages.
+
+To deploy a change, just push it:
+
+```bash
+git add -A
+git commit -m "describe the change"
+git push
+```
+
+Progress shows in the repo's **Actions** tab. The site updates about a minute after the run turns green.
+
+- **One-time setup** (once per repo): **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 - After changing the app's look or files, bump `CACHE` in `public/sw.js` so installed copies refresh their offline
   cache.
+- **Other hosts:** it's a static site, so `npm run build` and upload `dist/` anywhere. On Netlify, `public/_headers`
+  also adds the security headers; GitHub Pages ignores that file, but the Content Security Policy is built into the page
+  itself.
 
 ### Project layout
 

@@ -143,7 +143,7 @@ export default function InstallButton() {
       <dialog ref={dialogRef} className={`install-dialog${platform.mobile ? ' sheet' : ''}${platform.iphone && platform.browser === 'safari' ? ' with-pointer' : ''}`} onClose={() => setOpen(false)} onClick={(e) => e.target === dialogRef.current && setOpen(false)}>
         <div className="install-body">
           <div className="install-head">
-            <img src="/icons/icon-192.png" alt="" width="56" height="56" />
+            <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" width="56" height="56" />
             <div>
               <h2>{guide.title}</h2>
               <p className="muted">CB Calc · works offline once installed</p>
